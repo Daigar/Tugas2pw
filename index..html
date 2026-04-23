@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Web - Faisal</title>
+    <!-- Memanggil Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Animasi untuk efek "Lucu" -->
+    <style>
+        /* Animasi Jelly untuk Nama */
+        @keyframes jelly {
+            0%, 100% { transform: scale(1, 1); }
+            25% { transform: scale(1.15, 0.85); }
+            50% { transform: scale(0.85, 1.15); }
+            75% { transform: scale(1.05, 0.95); }
+        }
+        .hover-jelly:hover {
+            animation: jelly 0.6s ease-in-out;
+        }
+
+        /* Animasi Wiggle untuk Roket */
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        /* --- TAMBAHAN ANIMASI UNTUK MINI GAME --- */
+        /* Animasi untuk emot jatuh */
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .emoji-drop {
+            position: fixed;
+            top: -10vh;
+            z-index: 0; /* Di belakang card utama */
+            pointer-events: auto; /* Bisa diklik */
+            cursor: pointer;
+            user-select: none;
+            animation: fall linear forwards;
+            transition: transform 0.1s;
+        }
+
+        .emoji-drop:active {
+            transform: scale(0.8);
+        }
+
+        /* Animasi saat emoji ditekan dan berubah menjadi poin */
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-40px) scale(1.5); opacity: 0; }
+        }
+
+        .point-text {
+            color: #6366f1; /* Indigo Tailwind */
+            font-weight: 900;
+            font-size: 24px;
+            text-shadow: 2px 2px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff;
+            animation: floatUp 0.8s ease-out forwards;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 flex items-center justify-center min-h-screen font-sans selection:bg-pink-300 selection:text-white overflow-x-hidden relative">
+
+    <!-- UI Score Bar (Progress Bar) -->
+    <div class="fixed top-4 right-4 bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg z-50 border-2 border-indigo-200 transition-all transform hover:scale-105" id="score-container">
+        <div class="text-sm font-bold text-slate-700 mb-2 flex justify-between gap-4">
+            <span>Skor Gabut:</span>
+            <span class="text-indigo-600"><span id="score-text">0</span>/100</span>
+        </div>
+        <div class="w-40 h-4 bg-slate-200 rounded-full overflow-hidden shadow-inner">
+            <div id="score-bar" class="h-full bg-gradient-to-r from-indigo-400 to-purple-500 transition-all duration-300 ease-out" style="width: 0%;"></div>
+        </div>
+    </div>
+
+    <!-- Card Container (Milik Faisal) -->
+    <div class="bg-white/80 backdrop-blur-sm p-8 rounded-[2rem] shadow-xl w-80 text-center border-t-8 border-pink-400 hover:shadow-2xl transition duration-500 ease-in-out group relative z-10">
+        
+        <!-- Avatar Beranimasi saat Card di hover -->
+        <div class="w-24 h-24 bg-gradient-to-tr from-pink-200 to-indigo-200 rounded-full mx-auto mb-6 flex items-center justify-center border-4 border-white shadow-md group-hover:scale-110 group-hover:rotate-12 transition-all duration-500">
+            <span class="text-4xl group-hover:animate-bounce cursor-default">🧑‍💻</span>
+        </div>
+
+        <!-- Bagian Nama (Efek Jelly & Warna) -->
+        <h1 class="text-3xl font-extrabold text-slate-800 mb-2 inline-block cursor-default hover-jelly hover:text-pink-500 transition-colors duration-300">
+            Faisal
+        </h1>
+
+        <div class="w-full h-1 mb-4"></div> <!-- Spasi -->
+
+        <!-- Bagian NIM (Efek Melebar / Tracking) -->
+        <div class="inline-block mb-6 group/nim cursor-default">
+            <p class="text-sm text-slate-500 font-medium px-4 py-1.5 rounded-full bg-slate-50 transition-all duration-300 ease-in-out group-hover/nim:tracking-[0.2em] group-hover/nim:bg-indigo-100 group-hover/nim:text-indigo-600 group-hover/nim:shadow-inner group-hover/nim:scale-105">
+                NIM: <span class="font-bold">2230511093</span>
+            </p>
+        </div>
+
+        <!-- Bagian Program Studi (Efek Membesar, Miring, & Ikon Goyang) -->
+        <div>
+            <div class="group/badge bg-indigo-50 rounded-2xl py-2.5 px-5 inline-flex items-center justify-center gap-2 border border-indigo-100 cursor-default transition-all duration-300 hover:scale-110 hover:bg-indigo-500 hover:-rotate-3 hover:shadow-lg hover:shadow-indigo-500/30">
+                <p class="text-indigo-600 font-bold text-sm group-hover/badge:text-white transition-colors duration-300">
+                    Teknik Informatika
+                </p>
+                <!-- Ikon roket tersembunyi yang muncul dan bergoyang saat di-hover -->
+                <span class="text-lg w-0 opacity-0 overflow-hidden transition-all duration-300 group-hover/badge:w-auto group-hover/badge:opacity-100 group-hover/badge:animate-wiggle">
+                    🚀
+                </span>
+            </div>
+        </div>
+
+        <p class="text-center text-xs text-slate-400 mt-6 animate-pulse">*Klik emoji yang jatuh buat ngumpulin poin!</p>
+    </div>
+
+    <!-- UI Popup Gabut -->
+    <div id="gabut-popup" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl text-center max-w-sm mx-4 transform scale-90 transition-transform duration-300" id="gabut-modal">
+            <div class="text-7xl mb-4 animate-bounce">🤣</div>
+            <h2 class="text-3xl font-extrabold text-slate-800 mb-2">Gabut yaa?</h2>
+            <p class="text-slate-600 mb-6 text-lg">Udah dapet 100 poin nih. Jangan asik mainin profil si Faisal mulu, mending nugas ngab!</p>
+            <button onclick="closePopup()" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 w-full text-lg">
+                Iya deh :(
+            </button>
+        </div>
+    </div>
+
+    <!-- Script Logika Mini Game (Score & Popup) -->
+    <script>
+        let currentScore = 0;
+        let isPopupOpen = false;
+        const scoreText = document.getElementById('score-text');
+        const scoreBar = document.getElementById('score-bar');
+        const gabutPopup = document.getElementById('gabut-popup');
+        const gabutModal = document.getElementById('gabut-modal');
+
+        // Emoji disesuaikan dengan tema IT/Programmer
+        const techEmojis = ['💻', '🚀', '☕', '👾', '🕹️', '🍕', '💡', '⚙️', '🌐', '📱'];
+        
+        // --- TAMBAHAN SOUND EFEK ---
+        // URL suara pop. Anda bisa menggantinya dengan file lokal, misal: new Audio('suara.mp3')
+        const clickSound = new Audio('b.mp3');
+        clickSound.volume = 0.6; // Mengatur volume (0.0 sampai 1.0)
+        
+        // --- TAMBAHAN SOUND EFEK SAAT POIN 100 ---
+        // Ganti 'suara-menang.mp3' dengan nama file sound effect yang sudah Anda download
+        const winSound = new Audio('W.mp3'); 
+        winSound.volume = 0.8;
+        
+        function createEmoji() {
+            if (isPopupOpen) return; // Stop buat emoji kalau popup muncul
+
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji-drop');
+            
+            emoji.innerText = techEmojis[Math.floor(Math.random() * techEmojis.length)];
+            emoji.style.left = Math.random() * 90 + 'vw'; 
+            emoji.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            
+            const duration = Math.random() * 4 + 3;
+            emoji.style.animationDuration = duration + 's';
+            
+            // Event ketika Emoji di klik
+            const handleEmojiClick = function(e) {
+                e.preventDefault(); 
+                if (this.classList.contains('clicked') || isPopupOpen) return;
+                this.classList.add('clicked');
+
+                this.style.animationPlayState = 'paused';
+
+                // --- Putar suara klik ---
+                // cloneNode() digunakan agar suara bisa diputar tumpang-tindih jika diklik dengan sangat cepat
+                clickSound.cloneNode().play().catch(() => {
+                    // Menangkap error jika browser memblokir audio sebelum user berinteraksi dengan layar
+                });
+
+                // Poin random 5-15
+                const points = Math.floor(Math.random() * 11) + 5;
+                currentScore += points;
+                
+                if (currentScore > 100) currentScore = 100;
+
+                // Update UI
+                scoreText.innerText = currentScore;
+                scoreBar.style.width = currentScore + '%';
+
+                // Efek angka poin melayang
+                this.innerHTML = `<div class="point-text">+${points}</div>`;
+                
+                setTimeout(() => {
+                    if(document.body.contains(this)) {
+                        this.remove();
+                    }
+                }, 800);
+
+                // Cek apakah menang (100 poin)
+                if (currentScore >= 100) {
+                    isPopupOpen = true;
+                    
+                    // --- Putar suara kemenangan di sini ---
+                    winSound.currentTime = 0; // Mengulang audio dari awal jika sudah pernah diputar
+                    winSound.play().catch(() => {
+                        console.log("Audio terblokir oleh browser sebelum ada interaksi");
+                    });
+                    
+                    setTimeout(showPopup, 500); 
+                }
+            };
+
+            emoji.addEventListener('mousedown', handleEmojiClick);
+            emoji.addEventListener('touchstart', handleEmojiClick);
+
+            document.body.appendChild(emoji);
+            
+            setTimeout(() => {
+                if(document.body.contains(emoji)) {
+                    emoji.remove();
+                }
+            }, duration * 1000);
+        }
+
+        // Jalankan setiap 400ms
+        setInterval(createEmoji, 400);
+
+        // --- Logika Popup ---
+        function showPopup() {
+            gabutPopup.classList.remove('hidden');
+            setTimeout(() => {
+                gabutPopup.classList.remove('opacity-0');
+                gabutModal.classList.remove('scale-90');
+                gabutModal.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closePopup() {
+            gabutPopup.classList.add('opacity-0');
+            gabutModal.classList.remove('scale-100');
+            gabutModal.classList.add('scale-90');
+            
+            setTimeout(() => {
+                gabutPopup.classList.add('hidden');
+                // Reset Score
+                currentScore = 0;
+                scoreText.innerText = currentScore;
+                scoreBar.style.width = '0%';
+                isPopupOpen = false;
+            }, 300);
+        }
+    </script>
+</body>
+</html>
